@@ -41,6 +41,11 @@ jobs:
           path: uefi-elish
           submodules: recursive   # the firmware volume builds from the checkout's submodules
       - name: elish build support
+      - name: elish FAT initrd patches
+        run: |
+          git -C UniXNU apply "$GITHUB_WORKSPACE/device/patches/unixnu-fat-initrd.patch"
+          git -C UniXNU/drivers/DarwinBoot apply "$GITHUB_WORKSPACE/device/patches/darwinboot-fat-initrd.patch"
+
         run: git -C UniXNU apply ../device/patches/unixnu-build-support.patch
       - name: tools
         run: |
